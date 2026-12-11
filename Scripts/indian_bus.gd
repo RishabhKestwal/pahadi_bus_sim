@@ -71,7 +71,3 @@ func _update_gear(throttle: float, forward_speed: float) ->void:
 		current_gear = "3"
 	else:
 		current_gear = "4"
-
-
-
-
