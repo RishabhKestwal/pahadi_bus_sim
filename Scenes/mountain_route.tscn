@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://b8wu4w5dq2hvy"]
+
+[ext_resource type="PackedScene" uid="uid://d6wsh6i2frlq" path="res://indian_bus.tscn" id="1_vru83"]
+[ext_resource type="Script" uid="uid://dxaqrllxo0hk4" path="res://Scripts/bus_camera.gd" id="2_wp6gk"]
+[ext_resource type="PackedScene" uid="uid://hxjt1ougkls0" path="res://Scenes/hud.tscn" id="3_wp6gk"]
+[ext_resource type="Script" uid="uid://bcmw64hp5bq55" path="res://Scripts/game_manager.gd" id="4_pomcc"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2uxsy"]
+
+[sub_resource type="Sky" id="Sky_xow1m"]
+sky_material = SubResource("ProceduralSkyMaterial_2uxsy")
+
+[sub_resource type="Environment" id="Environment_wpwtd"]
+background_mode = 2
+sky = SubResource("Sky_xow1m")
+
+[sub_resource type="Curve3D" id="Curve3D_wp6gk"]
+
+[node name="Mountain Route" type="Node3D" unique_id=236733379]
+
+[node name="Indian Bus" parent="." unique_id=792433642 instance=ExtResource("1_vru83")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=517728551]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=775514971]
+environment = SubResource("Environment_wpwtd")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=736309143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 5)
+use_collision = true
+size = Vector3(500, 1, 500)
+
+[node name="MountainRoadPath" type="Path3D" parent="." unique_id=1246255152]
+transform = Transform3D(-0.4796964, -0.87743455, 0, 0.87743455, -0.4796964, 0, 0, 0, 1, 0, 0, 0)
+curve = SubResource("Curve3D_wp6gk")
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=1268781633 node_paths=PackedStringArray("target")]
+script = ExtResource("2_wp6gk")
+target = NodePath("../Indian Bus")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=116728341]
+
+[node name="HUD" parent="." unique_id=1031786287 node_paths=PackedStringArray("bus", "game_manager") instance=ExtResource("3_wp6gk")]
+bus = NodePath("../Indian Bus")
+game_manager = NodePath("../GameManager")
+
+[node name="RouteSetupPanel" type="PanelContainer" parent="HUD" unique_id=919757350]
+custom_minimum_size = Vector2(320, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/RouteSetupPanel" unique_id=1095504065]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="HUD/RouteSetupPanel/VBoxContainer" unique_id=1907493757]
+layout_mode = 2
+text = "Plan Your Mountain Route"
+
+[node name="FromInput" type="LineEdit" parent="HUD/RouteSetupPanel/VBoxContainer" unique_id=570076826]
+layout_mode = 2
+text = "Start (eg.- Dehradun)"
+
+[node name="ToInput" type="LineEdit" parent="HUD/RouteSetupPanel/VBoxContainer" unique_id=490883131]
+layout_mode = 2
+text = "Destination"
+
+[node name="DistanceInput" type="SpinBox" parent="HUD/RouteSetupPanel/VBoxContainer" unique_id=1431041577]
+layout_mode = 2
+min_value = 0.5
+step = 0.5
+value = 2.0
+suffix = "km"
+
+[node name="StartButton" type="Button" parent="HUD/RouteSetupPanel/VBoxContainer" unique_id=1090971630]
+layout_mode = 2
+text = "LETSGO
+(click to play)"
+
+[node name="GameManager" type="Node" parent="." unique_id=746554193 node_paths=PackedStringArray("bus")]
+script = ExtResource("4_pomcc")
+bus = NodePath("../Indian Bus")

@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://hxjt1ougkls0"]
+
+[ext_resource type="Script" uid="uid://cq6t4wslhp552" path="res://Scripts/hud.gd" id="1_e0onf"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1031786287]
+script = ExtResource("1_e0onf")
+
+[node name="Dashboard" type="PanelContainer" parent="." unique_id=870128833]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -50.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Dashboard" unique_id=169698438]
+layout_mode = 2
+
+[node name="SpeedLabel" type="Label" parent="Dashboard/VBoxContainer" unique_id=2034894905]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "O Km/h"
+
+[node name="GearLabel" type="Label" parent="Dashboard/VBoxContainer" unique_id=350496897]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Gear: N"
+
+[node name="TripPanel" type="PanelContainer" parent="." unique_id=2081764812]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MoneyLabel" type="Label" parent="TripPanel" unique_id=2092881196]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "₹0 | Stops: 0"
