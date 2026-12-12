@@ -46,3 +46,6 @@ func _on_status_updated(rupees: int, passengers: int, message: String) -> void:
 	current_rupees = rupees
 	current_passengers = passengers
 	last_message = message
+ 
+
+ 

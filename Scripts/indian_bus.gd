@@ -1,6 +1,11 @@
 extends VehicleBody3D
 
-@export_group("Bus Power & Speed")
+# Table for LOOKUP: 0=R, 1=N, 2=1st, 3= 2nd, 4= 3rd, 5= 4th
+const GEAR_NAME := ["R", "N", "1", "2", "3", "4"]
+const GEAR_MAX_SPEED := [20.0, 0.0, 18.0, 34.0, 50.0, 68.0]
+const GEAR_TORQUE := [0.75, 0.0, 1.5, 1.15, 0.9, 0.72]
+
+@export_group("Bus Power & Brakes")
 @export var max_engine_force :=3200.0
 @export var max_speed_kmh := 65.0
 @export var reverse_power_ratio:=0.6
@@ -17,57 +22,64 @@ var current_speed_kmh := 0.0
 var can_drive := false
 var current_gear := "N"
 var headlights_on := false
+var is_braking := false
+var gear_index := 1
+
 
 func _ready()->void:
 	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM 
 	center_of_mass = custom_centre_of_mass  
 
+func _unhandled_input(event: InputEvent) -> void: 
+	if not can_drive:
+		return
 
+	if event.is_action_pressed("gear_up"):
+		gear_index = clampi(gear_index + 1, 0, GEAR_NAME.size() - 1)
+		current_gear = GEAR_NAME[gear_index]
+	elif event.is_action_pressed("gear_down"):
+		gear_index = clampi(gear_index -1, 0, GEAR_NAME.size() -1)
+		current_gear = GEAR_NAME[gear_index]
 
 func _physics_process(delta: float)->void:
 	if not can_drive:
 		engine_force = 0.0
 		brake = max_brake_force
+		is_braking = true
 		return
 
 	current_speed_kmh = linear_velocity.length()*3.6
-	var forward_speed := linear_velocity.dot(transform.basis.z)
+
 	var steer_input := Input.get_axis("steer_right","steer_left")
 	steering = move_toward(steering,steer_input*max_steer_angle,steer_speed*delta)
-	var throttle:= Input.get_axis("brake_reverse","accelerate")
-	if throttle > 0.0:
-		if current_speed_kmh < max_speed_kmh:
-			engine_force=throttle*max_engine_force
-		else:
-			engine_force = 0.0
-		brake = 0.0
-	elif throttle < 0.0:
-		if forward_speed > 1.0:
-			engine_force = 0.0
-			brake = abs(throttle)*(max_brake_force)
-		else:
-			engine_force = throttle*(max_engine_force*reverse_power_ratio)
-			brake=0.0 
-	else:
-		engine_force = 0.0		
-		brake = 5.0
+	
+	var gas:= Input.get_action_strength("accelerate")
+	var foot_brake := Input.get_action_strength("brake_reverse")
+	is_braking = false
 
-	if Input.is_action_pressed("handbrake"):
+	if gas > 0.0 and gear_index != 1:
+		var gear_cap: float = GEAR_MAX_SPEED[gear_index]
+		var torque_mult: float = GEAR_TORQUE[gear_index]
+		var direction := -1.0 if gear_index == 0 else 1.0
+		engine_force = direction * gas * max_engine_force * torque_mult if current_speed_kmh < gear_cap else 0.0
+	
+	else:
+		engine_force = 0.0
+	
+	if foot_brake > 0.0:
+		brake = foot_brake * max_brake_force
+		is_braking = true  
+	elif Input.is_action_pressed("handbrake"):
 		engine_force = 0.0
 		brake = max_brake_force * 1.8
-	_update_gear(throttle, forward_speed)
-
-func _update_gear(throttle: float, forward_speed: float) ->void:
-	if throttle < 0.0 and forward_speed <= 1.0:
-		current_gear = "R"
-	elif current_speed_kmh < 2.0 and abs(throttle) < 0.1:
-		current_gear = "N"
-
-	elif current_speed_kmh < 18.0:
-		current_gear = "1"
-	elif current_speed_kmh < 35.0:
-		current_gear = "2"
-	elif current_speed_kmh < 50.0:
-		current_gear = "3"
+		is_braking = true
 	else:
-		current_gear = "4"
+		brake = 4.0
+
+
+func set_bus_design(design_index: int) -> void:
+	var designs := get_node_or_null("BusDesigns")
+	if not designs:
+		return
+	for i in designs.get_child_count():
+		designs.get_chid(i).visible = (i == design_index)

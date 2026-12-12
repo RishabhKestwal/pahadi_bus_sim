@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d6wsh6i2frlq"]
 
 [ext_resource type="Script" uid="uid://c5o06kqu4ljy1" path="res://Scripts/indian_bus.gd" id="1_tf31e"]
+[ext_resource type="Script" uid="uid://cbn4wvbavrisk" path="res://Scripts/bus_lights.gd" id="2_kgfn3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xow1m"]
 size = Vector3(2.5, 2.2, 9)
@@ -15,6 +16,27 @@ albedo_color = Color(0.4627548, 0.6816441, 0.74228364, 1)
 top_radius = 0.55
 bottom_radius = 0.55
 height = 0.38
+
+[sub_resource type="BoxMesh" id="BoxMesh_wpwtd"]
+size = Vector3(0.35, 0.2, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2uxsy"]
+albedo_color = Color(0.45490196, 0, 0.1254902, 1)
+emission_enabled = true
+emission = Color(1, 0.15686275, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tao0e"]
+size = Vector3(0.4, 0.18, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tao0e"]
+emission_enabled = true
+emission = Color(1.09, 1.09, 1.09, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dv7cw"]
+size = Vector3(0.2, 0.12, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_72bmd"]
+albedo_color = Color(1, 0.7490196, 0, 1)
 
 [node name="Indian Bus" type="VehicleBody3D" unique_id=792433642]
 mass = 1000.0
@@ -91,3 +113,47 @@ mesh = SubResource("CylinderMesh_wpwtd")
 
 [node name="CabinCamMarker" type="Marker3D" parent="." unique_id=168163366]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.65, 2.15, 3.6)
+
+[node name="Lights" type="Node3D" parent="." unique_id=567868146]
+script = ExtResource("2_kgfn3")
+
+[node name="Headlights" type="Node3D" parent="Lights" unique_id=2122638002]
+
+[node name="SpotLeft" type="SpotLight3D" parent="Lights/Headlights" unique_id=839903561]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0.8, 1.1, 4.55)
+spot_range = 45.0
+spot_angle = 35.0
+
+[node name="SpotRight" type="SpotLight3D" parent="Lights/Headlights" unique_id=1140875145]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, -0.8, 1.1, 4.55)
+spot_range = 45.0
+spot_angle = 35.0
+
+[node name="BrakeLeft" type="MeshInstance3D" parent="Lights" unique_id=2030804001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1, -4.52)
+mesh = SubResource("BoxMesh_wpwtd")
+surface_material_override/0 = SubResource("StandardMaterial3D_2uxsy")
+
+[node name="BrakeRight" type="MeshInstance3D" parent="Lights" unique_id=1587019566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1, -4.52)
+mesh = SubResource("BoxMesh_wpwtd")
+surface_material_override/0 = SubResource("StandardMaterial3D_2uxsy")
+
+[node name="ReverseLight" type="MeshInstance3D" parent="Lights" unique_id=1722431365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -4.52)
+mesh = SubResource("BoxMesh_tao0e")
+surface_material_override/0 = SubResource("StandardMaterial3D_tao0e")
+
+[node name="IndicatorLeft" type="Node3D" parent="Lights" unique_id=395592543]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Lights/IndicatorLeft" unique_id=203300914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.5, -4.52)
+mesh = SubResource("BoxMesh_dv7cw")
+surface_material_override/0 = SubResource("StandardMaterial3D_72bmd")
+
+[node name="IndicatorRight" type="Node3D" parent="Lights" unique_id=1304950902]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Lights/IndicatorRight" unique_id=451908881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.5, -4.52)
+mesh = SubResource("BoxMesh_dv7cw")
+surface_material_override/0 = SubResource("StandardMaterial3D_72bmd")
