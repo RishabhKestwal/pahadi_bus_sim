@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c5o06kqu4ljy1" path="res://Scripts/indian_bus.gd" id="1_tf31e"]
 [ext_resource type="Script" uid="uid://cbn4wvbavrisk" path="res://Scripts/bus_lights.gd" id="2_kgfn3"]
+[ext_resource type="Script" uid="uid://dkh5ir0pfsp76" path="res://Scripts/bus_vitals.gd" id="3_cpglq"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xow1m"]
 size = Vector3(2.5, 2.2, 9)
@@ -159,4 +160,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.5, -4.52)
 mesh = SubResource("BoxMesh_dv7cw")
 surface_material_override/0 = SubResource("StandardMaterial3D_72bmd")
 
-[node name="Node" type="Node" parent="." unique_id=1042928683]
+[node name="BusVitals" type="Node" parent="." unique_id=1042928683]
+script = ExtResource("3_cpglq")

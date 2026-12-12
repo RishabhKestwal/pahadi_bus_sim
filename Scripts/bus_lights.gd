@@ -23,5 +23,3 @@ func _process(delta: float) -> void:
 
 	if reverse_light:
 		reverse_light.visible = (bus.gear_index == 0)
-
-
