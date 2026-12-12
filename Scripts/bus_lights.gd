@@ -1,11 +1,27 @@
 extends Node3D
 
+@export  var bus: VehicleBody3D
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+@onready var headlights: Node3D = get_node_or_null("HeadLights")
+@onready var brake_left: Node3D = get_node_or_null("BrakeLeft")
+@onready var brake_right: Node3D = get_node_or_null("BrakeRight")
+@onready var reverse_light: Node3D = get_node_or_null("ReverseLight")
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if not bus:
+		return
+	
+	if headlights:
+		headlights.visible = bus.headlights_on
+
+	if brake_left:
+		brake_left.visible = bus.is_braking
+
+	if brake_right:
+		brake_right.visible = bus.is_braking
+
+	if reverse_light:
+		reverse_light.visible = (bus.gear_index == 0)
+
+

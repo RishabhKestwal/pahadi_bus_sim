@@ -23,6 +23,7 @@ var can_drive := false
 var current_gear := "N"
 var headlights_on := false
 var is_braking := false
+var power_multiplier := 1.0
 var gear_index := 1
 
 
@@ -61,7 +62,9 @@ func _physics_process(delta: float)->void:
 		var gear_cap: float = GEAR_MAX_SPEED[gear_index]
 		var torque_mult: float = GEAR_TORQUE[gear_index]
 		var direction := -1.0 if gear_index == 0 else 1.0
-		engine_force = direction * gas * max_engine_force * torque_mult if current_speed_kmh < gear_cap else 0.0
+		engine_force = (direction * gas * max_engine_force * torque_mult * power_multiplier) if current_speed_kmh < gear_cap else 0.0
+
+	#added a new node BusVitals (the essential physics of the bus) throttle the engine when overheating or cut power to 0.0 when out of diesel without indian-bus.gd so it doesnt overload it.
 	
 	else:
 		engine_force = 0.0
@@ -75,6 +78,7 @@ func _physics_process(delta: float)->void:
 		is_braking = true
 	else:
 		brake = 4.0
+		is_braking = false
 
 
 func set_bus_design(design_index: int) -> void:
@@ -82,4 +86,4 @@ func set_bus_design(design_index: int) -> void:
 	if not designs:
 		return
 	for i in designs.get_child_count():
-		designs.get_chid(i).visible = (i == design_index)
+		designs.get_child(i).visible = (i == design_index)

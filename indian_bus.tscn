@@ -114,8 +114,9 @@ mesh = SubResource("CylinderMesh_wpwtd")
 [node name="CabinCamMarker" type="Marker3D" parent="." unique_id=168163366]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.65, 2.15, 3.6)
 
-[node name="Lights" type="Node3D" parent="." unique_id=567868146]
+[node name="Lights" type="Node3D" parent="." unique_id=567868146 node_paths=PackedStringArray("bus")]
 script = ExtResource("2_kgfn3")
+bus = NodePath("..")
 
 [node name="Headlights" type="Node3D" parent="Lights" unique_id=2122638002]
 
@@ -157,3 +158,5 @@ surface_material_override/0 = SubResource("StandardMaterial3D_72bmd")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.5, -4.52)
 mesh = SubResource("BoxMesh_dv7cw")
 surface_material_override/0 = SubResource("StandardMaterial3D_72bmd")
+
+[node name="Node" type="Node" parent="." unique_id=1042928683]
