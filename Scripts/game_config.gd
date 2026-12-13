@@ -1,5 +1,6 @@
 extends Node
 
+const SETTINGS_PATH := "user://settings.cfg"
 #Bus specs per design index so choosing bus improved the fell of the overall game :>
 const BUS_CATALOG := [
 	{"name": "Uttarakhand Roadways", "power": 3200.0, "fuel": 120.0, "steer_max": 0.44},
@@ -35,4 +36,10 @@ func load_settings() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(SETTINGS_PATH) != OK:
 		return
-	
+	selected_bus_index = cfg.get_value("bus", "selected_index", 0)
+	steer_sensitivity = cfg.get_value("controls", "steer_sensitivity", 2.2)
+	show_speedometer = cfg.get_value("hud", "show_speedometer", true)
+	show_trip_panel = cfg.get_value("hud", "show_trip_panel", true)
+	show_vitals = cfg.get_value("hud", "show_vitals", true) 
+	master_volume = cfg.get_value("audio", "master_volume", 0.85)
+
