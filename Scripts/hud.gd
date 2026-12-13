@@ -2,6 +2,10 @@ extends CanvasLayer
 
 @export var bus: VehicleBody3D
 @export var game_manager: Node
+@export var bus_vitals: Node
+ 
+$GameOverPanel/VBoxContainer/RestartButton.pressed.connect(_on_restart_pressed)
+$GameOverPanel/VBoxContainer/HomeButton.pressed.connect(_on_home_pressed)
 
 @onready var speed_label: Label = $Dashboard/VBoxContainer/SpeedLabel 
 @onready var gear_label: Label= $Dashboard/VBoxContainer/GearLabel
@@ -12,12 +16,17 @@ extends CanvasLayer
 @onready var to_input: LineEdit = $RouteSetupPanel/VBoxContainer/ToInput
 @onready var distance_input: SpinBox = $RouteSetupPanel/VBoxContainer/DistanceInput  
 @onready var start_button: Button = $RouteSetupPanel/VBoxContainer/StartButton
- 
+
 var current_rupees := 0
 var current_passengers := 0
 var last_message = ""
 
 func _ready() -> void:
+	
+	if bus_vitals:
+	bus_vitals.vitals_changed.connect(_on_vitals_changed)
+	bus_vitals.bus_disabled.connect(_on_bus_disabled)
+
 	if game_manager:
 		game_manager.status_updated.connect(_on_status_updated)
 	if start_button:
@@ -47,5 +56,15 @@ func _on_status_updated(rupees: int, passengers: int, message: String) -> void:
 	current_passengers = passengers
 	last_message = message
  
+if bus_vitals:
+	bus_vitals.vitals_changed.connect(_on_vitals_changed)
+	bus_vitals.bus_disabled.connect(_on_bus_disabled)
+$GameOverPanel/VBoxContainer/RestartButton.pressed.connect(_on_restart_pressed)
+$GameOverPanel/VBoxContainer/HomeButton.pressed.connect(_on_home_pressed)
 
- 
+func _on_vitals_changed(fuel: float, max_fuel: float, hp: float, temp_c: float) -> void:
+	$Dashboard/VBoxContainer/FuelBar.max_value = max_fuel
+	$Dashboard/VBoxContainer/FuelBar.value = fuel
+	$Dashboard/VBoxContainer/HealthBar.value = hp
+	$Dashboard/VBoxContainer/TempLabel.text = "Engine: %d°C" % int(temp_c)
+

@@ -29,6 +29,15 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Gear: N"
 
+[node name="FuelBar" type="ProgressBar" parent="Dashboard/VBoxContainer" unique_id=115059008]
+layout_mode = 2
+
+[node name="HealthBar" type="ProgressBar" parent="Dashboard/VBoxContainer" unique_id=1819317220]
+layout_mode = 2
+
+[node name="TempLabel" type="Label" parent="Dashboard/VBoxContainer" unique_id=2028741260]
+layout_mode = 2
+
 [node name="TripPanel" type="PanelContainer" parent="." unique_id=2081764812]
 offset_right = 40.0
 offset_bottom = 40.0

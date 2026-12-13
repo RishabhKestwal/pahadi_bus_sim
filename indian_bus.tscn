@@ -36,8 +36,11 @@ emission = Color(1.09, 1.09, 1.09, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_dv7cw"]
 size = Vector3(0.2, 0.12, 0.12)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cpglq"]
+albedo_color = Color(0.8235294, 0.6745098, 0, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_72bmd"]
-albedo_color = Color(1, 0.7490196, 0, 1)
+albedo_color = Color(0.8235294, 0.6745098, 0, 1)
 
 [node name="Indian Bus" type="VehicleBody3D" unique_id=792433642]
 mass = 1000.0
@@ -151,7 +154,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_tao0e")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Lights/IndicatorLeft" unique_id=203300914]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.5, -4.52)
 mesh = SubResource("BoxMesh_dv7cw")
-surface_material_override/0 = SubResource("StandardMaterial3D_72bmd")
+surface_material_override/0 = SubResource("StandardMaterial3D_cpglq")
 
 [node name="IndicatorRight" type="Node3D" parent="Lights" unique_id=1304950902]
 
@@ -160,5 +163,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.5, -4.52)
 mesh = SubResource("BoxMesh_dv7cw")
 surface_material_override/0 = SubResource("StandardMaterial3D_72bmd")
 
-[node name="BusVitals" type="Node" parent="." unique_id=1042928683]
+[node name="BusVitals" type="Node" parent="." unique_id=1042928683 node_paths=PackedStringArray("bus")]
 script = ExtResource("3_cpglq")
+bus = NodePath("..")
