@@ -41,9 +41,10 @@ target = NodePath("../Indian Bus")
 
 [node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=116728341]
 
-[node name="HUD" parent="." unique_id=1031786287 node_paths=PackedStringArray("bus", "game_manager") instance=ExtResource("3_wp6gk")]
+[node name="HUD" parent="." unique_id=1031786287 node_paths=PackedStringArray("bus", "game_manager", "bus_vitals") instance=ExtResource("3_wp6gk")]
 bus = NodePath("../Indian Bus")
 game_manager = NodePath("../GameManager")
+bus_vitals = NodePath("../Indian Bus/BusVitals")
 
 [node name="RouteSetupPanel" type="PanelContainer" parent="HUD" unique_id=919757350]
 custom_minimum_size = Vector2(320, 0)
@@ -89,3 +90,5 @@ text = "LETSGO
 [node name="GameManager" type="Node" parent="." unique_id=746554193 node_paths=PackedStringArray("bus")]
 script = ExtResource("4_pomcc")
 bus = NodePath("../Indian Bus")
+
+[editable path="Indian Bus"]

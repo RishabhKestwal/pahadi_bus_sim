@@ -87,6 +87,3 @@ func _disable_bus(reason: String) -> void:
 
 func _emit_vitals() -> void:
 	vitals_changed.emit(fuel_liters, max_fuel_liters, health, engine_temp_c)
-
-
-
