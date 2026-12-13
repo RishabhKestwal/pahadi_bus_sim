@@ -70,23 +70,17 @@ layout_mode = 2
 [node name="SteerSlider" type="HSlider" parent="UI/MenuCard/SettingsPage" unique_id=853508529]
 layout_mode = 2
 
-[node name="SteerValueLabel" type="Label" parent="UI/MenuCard/SettingsPage" unique_id=1052141661]
+[node name="SteerLabel" type="Label" parent="UI/MenuCard/SettingsPage" unique_id=1052141661]
 layout_mode = 2
 
-[node name="HideSpeedometer" type="CheckBox" parent="UI/MenuCard/SettingsPage" unique_id=1601570663]
+[node name="VolumeSlider" type="HSlider" parent="UI/MenuCard/SettingsPage" unique_id=630062889]
 layout_mode = 2
 
-[node name="HideRoutePanel" type="CheckBox" parent="UI/MenuCard/SettingsPage" unique_id=869938478]
+[node name="SpeedoToggle" type="CheckButton" parent="UI/MenuCard/SettingsPage" unique_id=829307488]
 layout_mode = 2
 
-[node name="HideFuelHealth" type="CheckBox" parent="UI/MenuCard/SettingsPage" unique_id=718192881]
+[node name="TripToggle" type="CheckButton" parent="UI/MenuCard/SettingsPage" unique_id=2068681138]
 layout_mode = 2
 
-[node name="MasterVolumeSlider" type="HSlider" parent="UI/MenuCard/SettingsPage" unique_id=630062889]
-layout_mode = 2
-
-[node name="SaveButton" type="Button" parent="UI/MenuCard/SettingsPage" unique_id=1403611403]
-layout_mode = 2
-
-[node name="BackButton" type="Button" parent="UI/MenuCard/SettingsPage" unique_id=57594208]
+[node name="VitalsToggle" type="CheckButton" parent="UI/MenuCard/SettingsPage" unique_id=968043211]
 layout_mode = 2
