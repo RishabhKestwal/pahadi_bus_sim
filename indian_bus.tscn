@@ -10,8 +10,45 @@ size = Vector3(2.5, 2.2, 9)
 [sub_resource type="BoxMesh" id="BoxMesh_2uxsy"]
 size = Vector3(2.5, 2.2, 9)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dv7cw"]
-albedo_color = Color(0.4627548, 0.6816441, 0.74228364, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d6d8u"]
+albedo_color = Color(0.78431374, 0.11372549, 0.14509805, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_72bmd"]
+size = Vector3(2.52, 0.2, 9.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wbk1h"]
+albedo_color = Color(0.43137255, 0.050980393, 0.078431375, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wbk1h"]
+size = Vector3(2.51, 0.95, 9.01)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rt0mw"]
+albedo_color = Color(0.9607843, 0.9019608, 0.72156864, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4i14e"]
+size = Vector3(2.52, 0.12, 9.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b4mfr"]
+albedo_color = Color(0.95686275, 0.95686275, 0.95686275, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rt0mw"]
+size = Vector3(2.1, 0.16, 4.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4i14e"]
+albedo_color = Color(0.54901963, 0.57254905, 0.6039216, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b4mfr"]
+size = Vector3(2.2, 0.7, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_urnj3"]
+albedo_color = Color(0.101960786, 0.14117648, 0.16862746, 1)
+roughness = 0.15
+
+[sub_resource type="BoxMesh" id="BoxMesh_hnv3u"]
+size = Vector3(1.3, 0.45, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r5eig"]
+albedo_color = Color(0.10980392, 0.10980392, 0.10980392, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_wpwtd"]
 top_radius = 0.55
@@ -53,7 +90,37 @@ shape = SubResource("BoxShape3D_xow1m")
 [node name="BusBody" type="MeshInstance3D" parent="." unique_id=628866837]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 mesh = SubResource("BoxMesh_2uxsy")
-surface_material_override/0 = SubResource("StandardMaterial3D_dv7cw")
+surface_material_override/0 = SubResource("StandardMaterial3D_d6d8u")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BusBody" unique_id=375185815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_72bmd")
+surface_material_override/0 = SubResource("StandardMaterial3D_wbk1h")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="BusBody" unique_id=831315313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0)
+mesh = SubResource("BoxMesh_wbk1h")
+surface_material_override/0 = SubResource("StandardMaterial3D_rt0mw")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="BusBody" unique_id=14358521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("BoxMesh_4i14e")
+surface_material_override/0 = SubResource("StandardMaterial3D_b4mfr")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="BusBody" unique_id=1531757892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, -1.8)
+mesh = SubResource("BoxMesh_rt0mw")
+surface_material_override/0 = SubResource("StandardMaterial3D_4i14e")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="BusBody" unique_id=1158752058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 4.51)
+mesh = SubResource("BoxMesh_b4mfr")
+surface_material_override/0 = SubResource("StandardMaterial3D_urnj3")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="BusBody" unique_id=873172090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 4.51)
+mesh = SubResource("BoxMesh_hnv3u")
+surface_material_override/0 = SubResource("StandardMaterial3D_r5eig")
 
 [node name="WheelFL" type="VehicleWheel3D" parent="." unique_id=1549355560]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0.55, 2.8)

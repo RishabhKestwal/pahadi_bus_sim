@@ -1,3 +1,92 @@
 [gd_scene format=3 uid="uid://838hk3wvf5ys"]
 
+[ext_resource type="Script" uid="uid://cvk0va348dpol" path="res://Scripts/home_screen.gd" id="1_xof06"]
+
 [node name="HomeScreen" type="Node3D" unique_id=626501165]
+script = ExtResource("1_xof06")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=514404509]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2029178564]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=23001863]
+
+[node name="BusTurntable" type="Node3D" parent="." unique_id=644965214]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=961941744]
+
+[node name="MenuCard" type="PanelContainer" parent="UI" unique_id=1922459264]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainPage" type="VBoxContainer" parent="UI/MenuCard" unique_id=231973079]
+layout_mode = 2
+
+[node name="PLAY" type="Button" parent="UI/MenuCard/MainPage" unique_id=563553432]
+layout_mode = 2
+
+[node name="CHOOSE BUS MODEL" type="Button" parent="UI/MenuCard/MainPage" unique_id=1358838748]
+layout_mode = 2
+
+[node name="SETTINGS" type="Button" parent="UI/MenuCard/MainPage" unique_id=1112941801]
+layout_mode = 2
+
+[node name="QUIT" type="Button" parent="UI/MenuCard/MainPage" unique_id=181123572]
+layout_mode = 2
+
+[node name="BusPickerPage" type="VBoxContainer" parent="UI/MenuCard" unique_id=1272646537]
+layout_mode = 2
+
+[node name="BusNameLabel" type="Label" parent="UI/MenuCard/BusPickerPage" unique_id=489963497]
+layout_mode = 2
+
+[node name="BusNameLabel2" type="Label" parent="UI/MenuCard/BusPickerPage" unique_id=789566012]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/MenuCard/BusPickerPage" unique_id=1240577705]
+layout_mode = 2
+
+[node name="PrevButton" type="Button" parent="UI/MenuCard/BusPickerPage/HBoxContainer" unique_id=1769485323]
+layout_mode = 2
+
+[node name="NextButton" type="Button" parent="UI/MenuCard/BusPickerPage/HBoxContainer" unique_id=827926327]
+layout_mode = 2
+
+[node name="SelectButton" type="Button" parent="UI/MenuCard/BusPickerPage/HBoxContainer" unique_id=1453156874]
+layout_mode = 2
+
+[node name="SettingsPage" type="VBoxContainer" parent="UI/MenuCard" unique_id=1678516004]
+layout_mode = 2
+
+[node name="SteerSlider" type="HSlider" parent="UI/MenuCard/SettingsPage" unique_id=853508529]
+layout_mode = 2
+
+[node name="SteerValueLabel" type="Label" parent="UI/MenuCard/SettingsPage" unique_id=1052141661]
+layout_mode = 2
+
+[node name="HideSpeedometer" type="CheckBox" parent="UI/MenuCard/SettingsPage" unique_id=1601570663]
+layout_mode = 2
+
+[node name="HideRoutePanel" type="CheckBox" parent="UI/MenuCard/SettingsPage" unique_id=869938478]
+layout_mode = 2
+
+[node name="HideFuelHealth" type="CheckBox" parent="UI/MenuCard/SettingsPage" unique_id=718192881]
+layout_mode = 2
+
+[node name="MasterVolumeSlider" type="HSlider" parent="UI/MenuCard/SettingsPage" unique_id=630062889]
+layout_mode = 2
+
+[node name="SaveButton" type="Button" parent="UI/MenuCard/SettingsPage" unique_id=1403611403]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="UI/MenuCard/SettingsPage" unique_id=57594208]
+layout_mode = 2

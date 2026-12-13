@@ -42,4 +42,3 @@ func load_settings() -> void:
 	show_trip_panel = cfg.get_value("hud", "show_trip_panel", true)
 	show_vitals = cfg.get_value("hud", "show_vitals", true) 
 	master_volume = cfg.get_value("audio", "master_volume", 0.85)
-
