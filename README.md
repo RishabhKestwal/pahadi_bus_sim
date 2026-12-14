@@ -4,7 +4,7 @@ Heyyyy Everyone, I am just another curious guy who lovess to code from India. An
 Not just a game but a phase 1 simulation which tests how good you can coordinate with shifting gears on tight routes and overall TESTING your driving skills.
 
 **WHY I MADE IT**
-Being a guy who has spent a huge portion of childhood in my village, Uttarakhand. I have always seen skillful drivers riding BIG, and BULKY buses down to THIN and absolute Sharp routes with ease. It always fascinated me. The feeling of controlling a big heavy motor on a slop with sharp turns and Roads which test your coordination.
+Being a guy who has spent a huge portion of childhood in my village, Uttarakhand. I have always seen skillful drivers riding BIG, and BULKY buses down to THIN and absolute Sharp routes with ease. It always fascinated me. The feeling of controlling a big heavy motor on a slop with sharp turns and Roads which test your coordination. I have previously made a game but this time i have lifted my dependency from AI too. I used AI, But to ask which function is used when. I focused more time to learn in this project and am proud of myself for that.
 
 **CONTROLSSSSSSS**
 E - Gear Up (**VERY IMPORTANT** cuz the bus in the starting is at Neutral (N)
