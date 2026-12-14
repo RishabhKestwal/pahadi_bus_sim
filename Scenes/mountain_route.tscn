@@ -15,6 +15,11 @@ background_mode = 2
 sky = SubResource("Sky_xow1m")
 
 [sub_resource type="Curve3D" id="Curve3D_wp6gk"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
 
 [node name="Mountain Route" type="Node3D" unique_id=236733379]
 
@@ -27,9 +32,24 @@ transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70
 environment = SubResource("Environment_wpwtd")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=736309143]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 5)
+transform = Transform3D(1, 0, 0, 0, 0.9997832, -0.020821482, 0, 0.020821482, 0.9997832, 0.25073957, -1.5033908, -18.909836)
 use_collision = true
-size = Vector3(500, 1, 500)
+size = Vector3(4.0804033, 1, 27.87384)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=489820321]
+transform = Transform3D(0.9993106, -0.0016078872, -0.03708528, 0.0119881425, 0.9595052, 0.28143537, 0.03513099, -0.281686, 0.9588632, 0.5758228, -5.042864, -45.59441)
+use_collision = true
+size = Vector3(4.0804033, 1, 27.603058)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=108473071]
+transform = Transform3D(-0.1559854, -0.0268701, 0.9873938, -0.001873694, 0.999636, 0.02690715, -0.98775744, 0.0023470381, -0.1559791, -1.9479735, -8.957869, -60.57728)
+use_collision = true
+size = Vector3(4.5423684, 1, 9.509186)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=217080700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0952497, -1.7352934, 5.7884693)
+use_collision = true
+size = Vector3(12.965047, 1, 27.87384)
 
 [node name="MountainRoadPath" type="Path3D" parent="." unique_id=1246255152]
 transform = Transform3D(-0.4796964, -0.87743455, 0, 0.87743455, -0.4796964, 0, 0, 0, 1, 0, 0, 0)
