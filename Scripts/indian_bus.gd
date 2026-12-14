@@ -30,6 +30,11 @@ var gear_index := 1
 func _ready()->void:
 	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM 
 	center_of_mass = custom_centre_of_mass  
+	var spec: Dictionary = GameConfig.BUS_CATALOG[GameConfig.selected_bus_index]
+	max_engine_force = spec["power"]
+	max_steer_angle = spec["steer_max"]
+	steer_speed = GameConfig.steer_sensitivity
+	set_bus_design(GameConfig.selected_bus_index)
 
 func _unhandled_input(event: InputEvent) -> void: 
 	if not can_drive:

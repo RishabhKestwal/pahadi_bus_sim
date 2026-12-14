@@ -8,7 +8,7 @@ extends Node3D
 @onready var reverse_light: Node3D = get_node_or_null("ReverseLight")
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if not bus:
 		return
 	

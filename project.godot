@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="Indian Mountain Bus Sim"
-run/main_scene="uid://b8wu4w5dq2hvy"
+run/main_scene="uid://838hk3wvf5ys"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 GameConfig="*uid://ficl3b8fmavb"
+HomeScreen="*uid://838hk3wvf5ys"
 
 [display]
 

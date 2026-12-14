@@ -12,12 +12,13 @@ signal impact_occurred(damage: float, impact_speed: float)
 @export var overheat_temp := 108.0
 
 var fuel_liters := 150.0
-var health := 100
+var health := 100.0
 var engine_temp_c := 72.0
 var prev_velocity := Vector3.ZERO
 var is_disabled := false
 
 func _ready() -> void:
+	max_fuel_liters  = GameConfig.BUS_CATALOG[GameConfig.selected_bus_index]["fuel"]
 	fuel_liters = max_fuel_liters
 	health = max_health
 	if bus: 

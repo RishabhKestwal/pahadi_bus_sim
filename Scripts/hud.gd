@@ -20,6 +20,10 @@ var current_passengers := 0
 var last_message = ""
 
 func _ready() -> void:
+	set_hud_visibility(GameConfig.show_speedometer, GameConfig.show_trip_panel)
+	$Dashboard/VBoxContainer/FuelBar.visible = GameConfig.show_vitals
+	$Dashboard/VBoxContainer/HealthBar.visible = GameConfig.show_vitals
+	$Dashboard/VBoxContainer/TempLabel.visible = GameConfig.show_vitals
 	
 	if bus_vitals:
 		bus_vitals.vitals_changed.connect(_on_vitals_changed)
@@ -30,7 +34,7 @@ func _ready() -> void:
 	if start_button:
 		start_button.pressed.connect(_on_start_pressed)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if bus:
 		speed_label.text = "%d km/h" % int(bus.current_speed_kmh)
 		gear_label.text = "Gear: %s" % bus.current_gear
@@ -82,4 +86,8 @@ func _on_home_pressed() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://Scenes/home_screen.tscn")
 	
+func set_hud_visibility(show_speedo: bool, show_trip: bool) -> void:
+	$Dashboard.visible = show_speedo
+	$TripPanel.visible = show_trip
+
 		
