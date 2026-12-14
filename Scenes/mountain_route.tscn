@@ -14,6 +14,24 @@ sky_material = SubResource("ProceduralSkyMaterial_2uxsy")
 background_mode = 2
 sky = SubResource("Sky_xow1m")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0my72"]
+albedo_color = Color(0.6431373, 0.6313726, 0.6117647, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_au713"]
+albedo_color = Color(0.6431373, 0.6313726, 0.6117647, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wacew"]
+albedo_color = Color(0.6431373, 0.6313726, 0.6117647, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2whw6"]
+albedo_color = Color(0.6431373, 0.6313726, 0.6117647, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mm8fc"]
+albedo_color = Color(0.6431373, 0.6313726, 0.6117647, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pomcc"]
+albedo_color = Color(0.6439265, 0.6328347, 0.6106509, 1)
+
 [sub_resource type="Curve3D" id="Curve3D_wp6gk"]
 _data = {
 "points": PackedVector3Array(0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0),
@@ -37,19 +55,52 @@ use_collision = true
 size = Vector3(4.0804033, 1, 27.87384)
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=489820321]
-transform = Transform3D(0.9993106, -0.0016078872, -0.03708528, 0.0119881425, 0.9595052, 0.28143537, 0.03513099, -0.281686, 0.9588632, 0.5758228, -5.042864, -45.59441)
+transform = Transform3D(0.9993107, -0.0016078897, -0.037085276, 0.0070562195, 0.9890734, 0.14725633, 0.036443267, -0.14741662, 0.988403, 0.5758228, -3.1479435, -45.59441)
 use_collision = true
 size = Vector3(4.0804033, 1, 27.603058)
+material = SubResource("StandardMaterial3D_0my72")
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=108473071]
-transform = Transform3D(-0.1559854, -0.0268701, 0.9873938, -0.001873694, 0.999636, 0.02690715, -0.98775744, 0.0023470381, -0.1559791, -1.9479735, -8.957869, -60.57728)
+transform = Transform3D(0.99996346, 0.0016489823, 0.008372178, -0.0028942782, 0.9885304, 0.15099302, -0.008027102, -0.15101182, 0.9884997, -2.5006146, -5.445587, -61.16577)
 use_collision = true
-size = Vector3(4.5423684, 1, 9.509186)
+size = Vector3(14.732882, 1, 9.509186)
+material = SubResource("StandardMaterial3D_au713")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=1746016035]
+transform = Transform3D(0.9869195, 0.04656678, 0.15434125, -0.04174944, 0.998539, -0.03430975, -0.15571329, 0.02741715, 0.98742205, -19.53504, -7.053607, -10.167095)
+use_collision = true
+size = Vector3(4.0804033, 1, 27.87384)
+material = SubResource("StandardMaterial3D_wacew")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="." unique_id=1920874132]
+transform = Transform3D(0.9126197, -0.2817604, 0.2962046, -0.28754634, -0.95744574, -0.024812188, 0.2905901, -0.06252827, -0.95480293, -20.489227, -7.1879644, 16.19735)
+use_collision = true
+size = Vector3(1.13444, 1, 27.87384)
+material = SubResource("StandardMaterial3D_wacew")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="." unique_id=374286515]
+transform = Transform3D(0.9126197, -0.2817604, 0.2962046, -0.28754634, -0.95744574, -0.024812188, 0.2905901, -0.06252827, -0.95480293, -23.246862, -7.1879644, 16.19735)
+use_collision = true
+size = Vector3(1.13444, 1, 27.87384)
+material = SubResource("StandardMaterial3D_wacew")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="." unique_id=1991387112]
+transform = Transform3D(-0.26146382, 0.031113148, 0.9647119, -3.176624e-05, 0.9994801, -0.032243174, -0.96521324, -0.00846107, -0.26132703, -14.334102, -6.743273, -27.781706)
+use_collision = true
+size = Vector3(4.0804033, 1, 20.322662)
+material = SubResource("StandardMaterial3D_2whw6")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=2018627094]
+transform = Transform3D(-0.9997702, 0.015457854, 0.014869469, 0.016685314, 0.9961292, 0.08630003, -0.013477802, 0.086528376, -0.9961583, -6.101282, -6.067172, -42.50537)
+use_collision = true
+size = Vector3(4.0804033, 1, 27.87384)
+material = SubResource("StandardMaterial3D_mm8fc")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=217080700]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0952497, -1.7352934, 5.7884693)
 use_collision = true
 size = Vector3(12.965047, 1, 27.87384)
+material = SubResource("StandardMaterial3D_pomcc")
 
 [node name="MountainRoadPath" type="Path3D" parent="." unique_id=1246255152]
 transform = Transform3D(-0.4796964, -0.87743455, 0, 0.87743455, -0.4796964, 0, 0, 0, 1, 0, 0, 0)

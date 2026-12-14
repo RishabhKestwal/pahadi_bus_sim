@@ -19,7 +19,7 @@ var is_disabled := false
 
 func _ready() -> void:
 	fuel_liters = max_fuel_liters
-	health = max_health 
+	health = max_health
 	if bus: 
 		bus.contact_monitor = true
 		bus.max_contacts_reported = 4
