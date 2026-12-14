@@ -31,17 +31,22 @@ grow_vertical = 2
 [node name="MainPage" type="VBoxContainer" parent="UI/MenuCard" unique_id=231973079]
 layout_mode = 2
 
-[node name="PLAY" type="Button" parent="UI/MenuCard/MainPage" unique_id=563553432]
+[node name="PlayButton" type="Button" parent="UI/MenuCard/MainPage" unique_id=563553432]
 layout_mode = 2
+text = "PLAYAY"
 
-[node name="CHOOSE BUS MODEL" type="Button" parent="UI/MenuCard/MainPage" unique_id=1358838748]
+[node name="BusButton" type="Button" parent="UI/MenuCard/MainPage" unique_id=1358838748]
 layout_mode = 2
+text = "PICK YOUR BUS TO PLAY
+(More buses upcominggggg)"
 
-[node name="SETTINGS" type="Button" parent="UI/MenuCard/MainPage" unique_id=1112941801]
+[node name="SettingsButton" type="Button" parent="UI/MenuCard/MainPage" unique_id=1112941801]
 layout_mode = 2
+text = "SETTINGS"
 
-[node name="QUIT" type="Button" parent="UI/MenuCard/MainPage" unique_id=181123572]
+[node name="QuitButton" type="Button" parent="UI/MenuCard/MainPage" unique_id=181123572]
 layout_mode = 2
+text = "QUIT </3"
 
 [node name="BusPickerPage" type="VBoxContainer" parent="UI/MenuCard" unique_id=1272646537]
 layout_mode = 2
@@ -49,38 +54,51 @@ layout_mode = 2
 [node name="BusNameLabel" type="Label" parent="UI/MenuCard/BusPickerPage" unique_id=489963497]
 layout_mode = 2
 
-[node name="BusNameLabel2" type="Label" parent="UI/MenuCard/BusPickerPage" unique_id=789566012]
+[node name="BusStatsLabel" type="Label" parent="UI/MenuCard/BusPickerPage" unique_id=789566012]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/MenuCard/BusPickerPage" unique_id=1240577705]
+[node name="PrevBusButton" type="Button" parent="UI/MenuCard/BusPickerPage" unique_id=1005759179]
 layout_mode = 2
+text = "Previous Bus"
 
-[node name="PrevButton" type="Button" parent="UI/MenuCard/BusPickerPage/HBoxContainer" unique_id=1769485323]
+[node name="NextBusButton" type="Button" parent="UI/MenuCard/BusPickerPage" unique_id=25202123]
 layout_mode = 2
+text = "Next Bus"
 
-[node name="NextButton" type="Button" parent="UI/MenuCard/BusPickerPage/HBoxContainer" unique_id=827926327]
+[node name="ConfirmBusButton" type="Button" parent="UI/MenuCard/BusPickerPage" unique_id=1126076385]
 layout_mode = 2
-
-[node name="SelectButton" type="Button" parent="UI/MenuCard/BusPickerPage/HBoxContainer" unique_id=1453156874]
-layout_mode = 2
+text = "Select and go back"
 
 [node name="SettingsPage" type="VBoxContainer" parent="UI/MenuCard" unique_id=1678516004]
-layout_mode = 2
-
-[node name="SteerSlider" type="HSlider" parent="UI/MenuCard/SettingsPage" unique_id=853508529]
 layout_mode = 2
 
 [node name="SteerLabel" type="Label" parent="UI/MenuCard/SettingsPage" unique_id=1052141661]
 layout_mode = 2
 
+[node name="SteerSlider" type="HSlider" parent="UI/MenuCard/SettingsPage" unique_id=853508529]
+layout_mode = 2
+min_value = 0.8
+max_value = 5.0
+step = 0.1
+value = 0.8
+
 [node name="VolumeSlider" type="HSlider" parent="UI/MenuCard/SettingsPage" unique_id=630062889]
 layout_mode = 2
+max_value = 1.0
+step = 0.05
 
 [node name="SpeedoToggle" type="CheckButton" parent="UI/MenuCard/SettingsPage" unique_id=829307488]
 layout_mode = 2
+text = "Show Speedometer and Gear"
 
 [node name="TripToggle" type="CheckButton" parent="UI/MenuCard/SettingsPage" unique_id=2068681138]
 layout_mode = 2
+text = "Show Route and ₹ Panel"
 
 [node name="VitalsToggle" type="CheckButton" parent="UI/MenuCard/SettingsPage" unique_id=968043211]
 layout_mode = 2
+text = "Show Fuel and Health"
+
+[node name="SaveBackButton" type="Button" parent="UI/MenuCard/SettingsPage" unique_id=1007546964]
+layout_mode = 2
+text = "Save changes and Go Back"

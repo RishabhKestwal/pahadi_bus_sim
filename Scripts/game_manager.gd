@@ -34,16 +34,14 @@ func _process(delta: float) -> void:
 
 	total_distance_km += (bus.linear_velocity.length()*delta/1000.0)
 
-	if total_distance_km >= route_distance_km:
-		finish_route()
-		return
+#if total distance km is removed because i changed the ending fundament of the game from distance travel target to position parking
 
 	if bus.global_position.y < fall_respawn_y:
-		respawn_bus("Fell in trench (Khai)! ₹%d towing fee" % fall_penalty_rupees, true)
+		_respawn_bus("Fell in trench (Khai)! ₹%d towing fee" % fall_penalty_rupees, true)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if state == RouteState.DRIVING and event.is_action_pressed("respawn"):
-		respawn_bus("Reset to last checkpoint.",false)
+		_respawn_bus("Reset to last checkpoint.",false)
 
 func start_route(from_name: String, to_name: String, distance_km: float) -> void:
 	var clean_from := from_name.strip_edges()
@@ -80,15 +78,21 @@ func add_trip_earning(earned_rupees: int, boarded: int, stop_name: String) -> vo
 		checkpoint_saved.emit(stop_name)
 	_emit_status("Boarded %d at %s (+₹%d)" % [boarded, stop_name, earned_rupees])
 
-func respawn_bus(reason: String, apply_penalty: bool) -> void:
+func _respawn_bus(_reason: String, apply_penalty: bool) -> void:
 	if not bus:
 		return
 	if apply_penalty:
 		rupees = maxi(0, rupees - fall_penalty_rupees)
-	bus.linear_velocity = Vector3.ZERO
-	bus.angular_velocity = Vector3.ZERO
-	bus.global_transform = last_checkpoint.translated(Vector3(0.0, 0.5, 0.0))
-	_emit_status(reason) 
+
+	var target_transform := last_checkpoint.translated(Vector3(0.0, 0.6, 0.0))
+
+	var body_rid := bus.get_rid()
+
+	PhysicsServer3D.body_set_state(body_rid, PhysicsServer3D.BODY_STATE_TRANSFORM, target_transform)
+	PhysicsServer3D.body_set_state(body_rid, PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY, Vector3.ZERO)
+	PhysicsServer3D.body_set_state(body_rid, PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY, Vector3.ZERO)
+	PhysicsServer3D.body_set_state(body_rid, PhysicsServer3D.BODY_STATE_SLEEPING, false)
+
 
 func _emit_status(message: String) -> void:
 	status_updated.emit(rupees, passengers, message)
