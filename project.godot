@@ -18,7 +18,6 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameConfig="*uid://ficl3b8fmavb"
-HomeScreen="*uid://838hk3wvf5ys"
 
 [display]
 

@@ -27,12 +27,12 @@ func _ready() -> void:
 
 	$UI/MenuCard/MainPage/PlayButton.pressed.connect(_on_play_pressed)
 	$UI/MenuCard/MainPage/BusButton.pressed.connect(_show_page.bind(HomePage.BUS_PICKER))
-	$UI/Menucard/MainPage/SettingsButton.pressed.connect(_show_page.bind(HomePage.SETTINGS))
+	$UI/MenuCard/MainPage/SettingsButton.pressed.connect(_show_page.bind(HomePage.SETTINGS))
 	$UI/MenuCard/MainPage/QuitButton.pressed.connect(get_tree().quit)
 
 	$UI/MenuCard/BusPickerPage/PrevBusButton.pressed.connect(_cycle_bus.bind(-1))
 	$UI/MenuCard/BusPickerPage/NextBusButton.pressed.connect(_cycle_bus.bind(1))
-	$UI/MenuCard/BusPickerPage/ConfirmButton.pressed.connect(_confirm_bus)
+	$UI/MenuCard/BusPickerPage/ConfirmBusButton.pressed.connect(_confirm_bus)
 
 	steer_slider.value_changed.connect(_on_settings_changed)
 	volume_slider.value_changed.connect(_on_settings_changed)

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dxaqrllxo0hk4" path="res://Scripts/bus_camera.gd" id="2_wp6gk"]
 [ext_resource type="PackedScene" uid="uid://hxjt1ougkls0" path="res://Scenes/hud.tscn" id="3_wp6gk"]
 [ext_resource type="Script" uid="uid://bcmw64hp5bq55" path="res://Scripts/game_manager.gd" id="4_pomcc"]
+[ext_resource type="Script" uid="uid://03xmuryc5s2s" path="res://Scripts/finish_parking.gd" id="5_wacew"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2uxsy"]
 
@@ -39,6 +40,12 @@ _data = {
 }
 point_count = 2
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_wpwtd"]
+size = Vector3(10, 4, 14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xow1m"]
+size = Vector3(9, 0.1, 13)
+
 [node name="Mountain Route" type="Node3D" unique_id=236733379]
 
 [node name="Indian Bus" parent="." unique_id=792433642 instance=ExtResource("1_vru83")]
@@ -73,15 +80,15 @@ size = Vector3(4.0804033, 1, 27.87384)
 material = SubResource("StandardMaterial3D_wacew")
 
 [node name="CSGBox3D9" type="CSGBox3D" parent="." unique_id=1920874132]
-transform = Transform3D(0.9126197, -0.2817604, 0.2962046, -0.28754634, -0.95744574, -0.024812188, 0.2905901, -0.06252827, -0.95480293, -21.547466, -7.167961, 17.032784)
+transform = Transform3D(0.9126197, -0.2817604, 0.2962046, -0.28754634, -0.95744574, -0.024812188, 0.2905901, -0.06252827, -0.95480293, -20.481443, -7.5038414, 17.37222)
 use_collision = true
-size = Vector3(1.13444, 1, 29.486237)
+size = Vector3(3.4706216, 1, 29.486237)
 material = SubResource("StandardMaterial3D_wacew")
 
 [node name="CSGBox3D10" type="CSGBox3D" parent="." unique_id=374286515]
-transform = Transform3D(0.9126197, -0.2817604, 0.2962046, -0.28754634, -0.95744574, -0.024812188, 0.2905901, -0.06252827, -0.95480293, -23.246862, -7.1879644, 16.19735)
+transform = Transform3D(0.9126197, -0.2817604, 0.2962046, -0.28754634, -0.95744574, -0.024812188, 0.2905901, -0.06252827, -0.95480293, -24.393505, -6.826683, 15.832244)
 use_collision = true
-size = Vector3(1.13444, 1, 27.87384)
+size = Vector3(3.647298, 1, 27.87384)
 material = SubResource("StandardMaterial3D_wacew")
 
 [node name="CSGBox3D7" type="CSGBox3D" parent="." unique_id=1991387112]
@@ -185,5 +192,18 @@ text = "LETSGO
 [node name="GameManager" type="Node" parent="." unique_id=746554193 node_paths=PackedStringArray("bus")]
 script = ExtResource("4_pomcc")
 bus = NodePath("../Indian Bus")
+
+[node name="FinishParking" type="Area3D" parent="." unique_id=925006655 node_paths=PackedStringArray("game_manager")]
+transform = Transform3D(-0.18506464, -0.025646344, 0.9823918, 0.03598311, 0.99881226, 0.03285358, -0.9820676, 0.041429535, -0.18392196, -27.706774, -6.531245, 30.322727)
+script = ExtResource("5_wacew")
+game_manager = NodePath("../GameManager")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FinishParking" unique_id=1090110084]
+transform = Transform3D(0.8591681, 0.021889161, -0.5112252, -0.011752907, 0.9996663, 0.023050684, 0.5115587, -0.013796016, 0.85913795, -12.6539955, 0.9434819, -3.166977)
+shape = SubResource("BoxShape3D_wpwtd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FinishParking" unique_id=1875727481]
+transform = Transform3D(-0.42772555, 0.06059935, -0.90187526, -0.08440687, 0.99071395, 0.10659957, 0.89995944, 0.121719874, -0.4186381, -11.382881, 2.2495875, -5.788265)
+mesh = SubResource("BoxMesh_xow1m")
 
 [editable path="Indian Bus"]
